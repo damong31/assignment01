@@ -58,6 +58,11 @@ export function Blog() {
         onOrderChange={(orderValue) => setSortOrder(orderValue)}
       />
       <hr />
+      {postsQuery.loading && <p role='status'>Loading posts…</p>}
+      {postsQuery.error && <p role='alert'>Could not load posts.</p>}
+      {!postsQuery.loading && !postsQuery.error && posts.length === 0 && (
+        <p>No posts found.</p>
+      )}
       <PostList posts={posts} />
     </div>
   )

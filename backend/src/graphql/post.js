@@ -15,6 +15,7 @@ export const postSchema = `#graphql
 export const postResolver = {
   Post: {
     author: async (post) => {
+      if (post.author == null) return null
       return await getUserInfoById(post.author)
     },
   },
